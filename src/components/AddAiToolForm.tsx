@@ -5,7 +5,7 @@ import type { Tool, ToolType } from '../types'
 import { iddb } from '../lib/iddb'
 import { usePassportStore } from '../state/usePassportStore'
 
-const TOOL_TYPES: ToolType[] = ['Gem', 'Agent', 'Skill', 'Prompt', 'Notebook', 'Gong resource', 'Other']
+const TOOL_TYPES: ToolType[] = ['Gem', 'Agent', 'Skill', 'Prompt', 'Notebook', 'Other']
 
 interface AddAiToolFormProps {
   onAdded: (tool: Tool) => void

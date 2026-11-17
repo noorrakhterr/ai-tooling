@@ -4,7 +4,7 @@ export const GONG_CATEGORIES = [
   'SBR',
   'Phishing Resistance (FastPass)',
   'Cross-Functional Engagement',
-  'LCM/workflows',
+  'LCM/Workflows',
   'OIG',
   'OCI',
   'SLED',

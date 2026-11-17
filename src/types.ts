@@ -8,7 +8,7 @@ export interface Phase {
   description: string
 }
 
-export type ToolType = 'Gong resource' | 'Gem' | 'Agent' | 'Skill' | 'Prompt' | 'Notebook' | 'Other'
+export type ToolType = 'Gem' | 'Agent' | 'Skill' | 'Prompt' | 'Notebook' | 'Other'
 
 export interface Tool {
   id: string

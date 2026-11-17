@@ -27,7 +27,6 @@ interface ToolCardProps {
 }
 
 const TYPE_STYLES: Record<Tool['type'], string> = {
-  'Gong resource': 'bg-amber-50 text-amber-700',
   Gem: 'bg-brand-50 text-brand-700',
   Agent: 'bg-fuchsia-50 text-fuchsia-700',
   Skill: 'bg-emerald-50 text-emerald-700',

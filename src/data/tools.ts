@@ -90,7 +90,7 @@ export const TOOLS: Tool[] = [
   {
     id: 'gong-ai-trainer',
     name: 'Gong AI Trainer',
-    type: 'Gong resource',
+    type: 'Other',
     description: 'Practice calls and get AI-driven coaching feedback before a real customer meeting.',
     phaseIds: ['meeting-prep'],
     link: 'https://us-5814.app.gong.io/coaching/trainer-demo?workspace-id=5383262448296349696',
@@ -98,7 +98,7 @@ export const TOOLS: Tool[] = [
   {
     id: 'gong-ai-assistant',
     name: 'Gong AI Assistant',
-    type: 'Gong resource',
+    type: 'Other',
     description: 'In-call AI assistant for live meeting support.',
     phaseIds: ['meeting'],
     link: 'https://us-5814.app.gong.io/assistant?workspace-id=5383262448296349696',
@@ -106,7 +106,7 @@ export const TOOLS: Tool[] = [
   {
     id: 'gong-ai-briefing-tool',
     name: 'Gong AI Briefing Tool',
-    type: 'Gong resource',
+    type: 'Other',
     description: 'Generates an AI briefing on an account ahead of a call.',
     phaseIds: ['meeting-prep'],
     link: 'https://us-5814.app.gong.io/home',
@@ -114,7 +114,7 @@ export const TOOLS: Tool[] = [
   {
     id: 'gong-prepare-for-meetings',
     name: 'Prepare for Upcoming Meetings',
-    type: 'Gong resource',
+    type: 'Other',
     description: 'Gong home surface for reviewing and preparing for upcoming meetings.',
     phaseIds: ['meeting-prep'],
     link: 'https://us-5814.app.gong.io/home',

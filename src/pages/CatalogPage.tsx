@@ -11,7 +11,7 @@ import { usePassportStore } from '../state/usePassportStore'
 import { ADD_AI_TOOL_FORM_URL } from '../data/links'
 import type { Tool, ToolType } from '../types'
 
-const TOOL_TYPES: ToolType[] = ['Gem', 'Agent', 'Skill', 'Prompt', 'Notebook', 'Gong resource', 'Other']
+const TOOL_TYPES: ToolType[] = ['Gem', 'Agent', 'Skill', 'Prompt', 'Notebook', 'Other']
 
 export function CatalogPage() {
   const { tools, addTool, updateTool, removeTool } = useTools()

@@ -3,6 +3,7 @@ import type { Phase } from '../types'
 import { usePassportStore } from '../state/usePassportStore'
 import { useTools } from '../hooks/useTools'
 import { ToolCard } from './ToolCard'
+import { ADD_AI_TOOL_FORM_URL } from '../data/links'
 
 interface PhasePanelProps {
   phase: Phase
@@ -51,12 +52,14 @@ export function PhasePanel({ phase, embedded = false }: PhasePanelProps) {
       )}
       <div className="mt-4 flex items-center gap-2 text-xs text-slate-500">
         <span>Add my own tool:</span>
-        <Link
-          to={`/catalog?openAdd=1&phase=${phase.id}`}
+        <a
+          href={ADD_AI_TOOL_FORM_URL}
+          target="_blank"
+          rel="noreferrer"
           className="rounded-full bg-slate-100 px-3 py-1 font-medium text-slate-600 transition-colors hover:bg-slate-200"
         >
           Public
-        </Link>
+        </a>
         <Link
           to={`/my-tools?openAdd=1&phase=${phase.id}`}
           className="rounded-full bg-slate-100 px-3 py-1 font-medium text-slate-600 transition-colors hover:bg-slate-200"

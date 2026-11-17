@@ -1,21 +1,13 @@
-/**
- * Standardized Gong call categories, replacing free-text labels. Chosen from
- * the real label-frequency distribution across production gong_recordings
- * (59 rows) — these are the top ~10 real categories by usage, not a guess.
- * "Other" is a catch-all for anything that doesn't fit.
- */
+/** Standardized Gong call categories, replacing free-text labels. */
 export const GONG_CATEGORIES = [
-  'FastPass',
+  'OIE Upgrade',
   'SBR',
-  'Workflows',
-  'Okta Identity Engine',
-  'Lifecycle Management',
-  'Device Assurance',
+  'Phishing Resistance (FastPass)',
+  'Cross-Functional Engagement',
+  'LCM/workflows',
+  'OIG',
   'OCI',
-  'Identity Maturity Model',
-  'Customer Success Hub',
   'SLED',
-  'Other',
 ] as const
 
 export type GongCategory = (typeof GONG_CATEGORIES)[number]

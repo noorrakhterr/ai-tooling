@@ -1,5 +1,4 @@
 import { useMemo, useState } from 'react'
-import { useSearchParams } from 'react-router-dom'
 import { ALL_PHASES } from '../data/phases'
 import { useTools } from '../hooks/useTools'
 import { useEngagement } from '../hooks/useEngagement'
@@ -9,6 +8,7 @@ import { EmptyState } from '../components/EmptyState'
 import { GuideModal } from '../components/GuideModal'
 import { FilterSelect } from '../components/FilterSelect'
 import { usePassportStore } from '../state/usePassportStore'
+import { ADD_AI_TOOL_FORM_URL } from '../data/links'
 import type { Tool, ToolType } from '../types'
 
 const TOOL_TYPES: ToolType[] = ['Gem', 'Agent', 'Skill', 'Prompt', 'Notebook', 'Gong resource', 'Other']
@@ -21,9 +21,6 @@ export function CatalogPage() {
   const [typeFilter, setTypeFilter] = useState<ToolType | 'all'>('all')
   const [editingTool, setEditingTool] = useState<Tool | null>(null)
   const [sortByMostUsed, setSortByMostUsed] = useState(false)
-  const [searchParams] = useSearchParams()
-  const openAddFromPhase = searchParams.get('openAdd') === '1'
-  const initialPhaseId = searchParams.get('phase') ?? undefined
 
   const hasSeenCatalogGuide = usePassportStore((state) => state.hasSeenCatalogGuide)
   const markCatalogGuideSeen = usePassportStore((state) => state.markCatalogGuideSeen)
@@ -74,7 +71,16 @@ export function CatalogPage() {
             ?
           </button>
         </div>
-        {!editingTool && !openAddFromPhase && <AddAiToolForm onAdded={addTool} />}
+        {!editingTool && (
+          <a
+            href={ADD_AI_TOOL_FORM_URL}
+            target="_blank"
+            rel="noreferrer"
+            className="self-start rounded-full bg-brand-600 px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-brand-700"
+          >
+            Add AI Tool
+          </a>
+        )}
       </div>
 
       {editingTool && (
@@ -88,8 +94,6 @@ export function CatalogPage() {
           onCancelEdit={() => setEditingTool(null)}
         />
       )}
-
-      {!editingTool && openAddFromPhase && <AddAiToolForm onAdded={addTool} initialPhaseId={initialPhaseId} />}
 
       <div className="flex flex-wrap items-center gap-2">
         <input

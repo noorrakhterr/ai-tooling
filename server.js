@@ -66,14 +66,35 @@ async function restRequest(path, init = {}) {
 }
 
 /**
+ * Reads the trusted identity header, or rejects the request. OAP's edge
+ * gate guarantees this is present on every request that reaches this
+ * server (an unauthenticated request gets a 403 before ever arriving
+ * here), but routes that scope data by owner shouldn't silently treat a
+ * missing header as "no owner" — that's the difference between filtering
+ * on a real email and filtering on `''`/`null`, which is easy to get
+ * wrong under future edits. Sends the 401 itself; caller just returns.
+ */
+function requireUserEmail(req, res) {
+  const userEmail = req.headers['x-iddb-user-email']
+  if (!userEmail) {
+    res.status(401).json({ error: 'unauthenticated' })
+    return null
+  }
+  return userEmail
+}
+
+/**
  * @param {string} tableName
  * @param {{ stampUserEmailField?: string, ownerEmailField?: string }} [options]
  *   stampUserEmailField: on POST, overwrite this field in the body with the
  *   trusted x-iddb-user-email header value — the browser can send anything
  *   and it's ignored, so nobody can post "as" someone else.
- *   ownerEmailField: on DELETE, only succeeds if the row's value for this
- *   field matches the requester's email — a mismatch just deletes 0 rows
- *   (plain 204), not an error that would leak whether the row exists.
+ *   ownerEmailField: on PATCH and DELETE, only rows whose value for this
+ *   field matches the requester's email are touched — a mismatch just
+ *   affects 0 rows (not an error that would leak whether the row exists),
+ *   so nobody can edit or delete someone else's row. Tables without this
+ *   option (ai_tools, gong_recordings) stay intentionally team-editable —
+ *   there's no per-row owner concept for shared catalog/library entries.
  */
 function tableRoutes(tableName, options = {}) {
   const { stampUserEmailField, ownerEmailField } = options
@@ -86,9 +107,12 @@ function tableRoutes(tableName, options = {}) {
   })
 
   router.post('/', async (req, res) => {
-    const body = stampUserEmailField
-      ? { ...req.body, [stampUserEmailField]: req.headers['x-iddb-user-email'] || null }
-      : req.body
+    let body = req.body
+    if (stampUserEmailField) {
+      const userEmail = requireUserEmail(req, res)
+      if (!userEmail) return
+      body = { ...req.body, [stampUserEmailField]: userEmail }
+    }
     const result = await restRequest(`/${tableName}`, {
       method: 'POST',
       body: JSON.stringify(body),
@@ -98,7 +122,13 @@ function tableRoutes(tableName, options = {}) {
   })
 
   router.patch('/:id', async (req, res) => {
-    const result = await restRequest(`/${tableName}?id=eq.${req.params.id}`, {
+    let filterPath = `/${tableName}?id=eq.${req.params.id}`
+    if (ownerEmailField) {
+      const userEmail = requireUserEmail(req, res)
+      if (!userEmail) return
+      filterPath += `&${ownerEmailField}=eq.${encodeURIComponent(userEmail)}`
+    }
+    const result = await restRequest(filterPath, {
       method: 'PATCH',
       body: JSON.stringify(req.body),
     })
@@ -109,7 +139,8 @@ function tableRoutes(tableName, options = {}) {
   router.delete('/:id', async (req, res) => {
     let filterPath = `/${tableName}?id=eq.${req.params.id}`
     if (ownerEmailField) {
-      const userEmail = req.headers['x-iddb-user-email'] || ''
+      const userEmail = requireUserEmail(req, res)
+      if (!userEmail) return
       filterPath += `&${ownerEmailField}=eq.${encodeURIComponent(userEmail)}`
     }
     const result = await restRequest(filterPath, { method: 'DELETE' })

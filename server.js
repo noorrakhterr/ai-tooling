@@ -184,7 +184,13 @@ app.post('/api/track', async (req, res) => {
   res.status(204).end()
 })
 
-app.get('/api/page_views', async (_req, res) => {
+/** Usage/reporting data is admin-only — everyone else's visits get tracked, but only this account can read the rollup. */
+const ADMIN_EMAIL = 'noor.akhter@okta.com'
+
+app.get('/api/page_views', async (req, res) => {
+  const userEmail = requireUserEmail(req, res)
+  if (!userEmail) return
+  if (userEmail !== ADMIN_EMAIL) return res.status(403).json({ error: 'forbidden' })
   const result = await restRequest('/page_views?select=*')
   if (!result.ok) return res.status(result.status).json({ error: result.json })
   res.json(result.json)

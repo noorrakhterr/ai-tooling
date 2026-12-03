@@ -2,12 +2,11 @@ import { useEffect, useMemo, useState } from 'react'
 import { iddb } from '../lib/iddb'
 import { useEngagement } from '../hooks/useEngagement'
 import { TOOLS } from '../data/tools'
-import { NAV_ITEMS } from '../components/TopNav'
+import { ADMIN_EMAIL, PAGE_LABELS } from '../components/TopNav'
+import { EmptyState } from '../components/EmptyState'
 import type { PageView } from '../types'
 
 const DAY_MS = 24 * 60 * 60 * 1000
-
-const PAGE_LABELS = new Map(NAV_ITEMS.map((item) => [item.to, item.label]))
 
 function labelForPage(page: string) {
   return PAGE_LABELS.get(page) ?? page
@@ -39,8 +38,10 @@ export function UsagePage() {
   const [pageViews, setPageViews] = useState<PageView[]>([])
   const [loading, setLoading] = useState(true)
   const engagement = useEngagement()
+  const isAdmin = engagement.currentUserEmail === ADMIN_EMAIL
 
   useEffect(() => {
+    if (!isAdmin) return
     iddb
       .table<PageView>('page_views')
       .selectAll()
@@ -48,7 +49,7 @@ export function UsagePage() {
         setPageViews(data ?? [])
         setLoading(false)
       })
-  }, [])
+  }, [isAdmin])
 
   const stats = useMemo(() => {
     const now = Date.now()
@@ -79,6 +80,14 @@ export function UsagePage() {
       .slice(0, 8)
   }, [engagement])
   const maxToolUsage = topTools[0]?.count ?? 0
+
+  if (engagement.loading) {
+    return <p className="text-sm text-slate-500">Loading usage data…</p>
+  }
+
+  if (!isAdmin) {
+    return <EmptyState title="Not available" message="This page isn't available." />
+  }
 
   if (loading) {
     return <p className="text-sm text-slate-500">Loading usage data…</p>

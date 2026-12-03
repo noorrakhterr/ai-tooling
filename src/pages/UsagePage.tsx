@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { iddb } from '../lib/iddb'
 import { useEngagement } from '../hooks/useEngagement'
 import { TOOLS } from '../data/tools'
-import { ADMIN_EMAIL, PAGE_LABELS } from '../components/TopNav'
+import { ADMIN_EMAILS, PAGE_LABELS } from '../components/TopNav'
 import { EmptyState } from '../components/EmptyState'
 import type { PageView } from '../types'
 
@@ -38,7 +38,7 @@ export function UsagePage() {
   const [pageViews, setPageViews] = useState<PageView[]>([])
   const [loading, setLoading] = useState(true)
   const engagement = useEngagement()
-  const isAdmin = engagement.currentUserEmail === ADMIN_EMAIL
+  const isAdmin = Boolean(engagement.currentUserEmail && ADMIN_EMAILS.includes(engagement.currentUserEmail))
 
   useEffect(() => {
     if (!isAdmin) return
@@ -97,9 +97,6 @@ export function UsagePage() {
     <div className="flex flex-col gap-6">
       <div>
         <h1 className="text-xl font-semibold text-slate-900">Usage</h1>
-        <p className="mt-1 text-sm text-slate-500">
-          How often the app is actually getting used — for reporting up to leadership.
-        </p>
       </div>
 
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">

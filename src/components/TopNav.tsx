@@ -2,8 +2,8 @@ import { useEffect, useState } from 'react'
 import { NavLink } from 'react-router-dom'
 import { getMe } from '../lib/iddb'
 
-/** The only account that should see usage/reporting data — not a team-wide feature. */
-export const ADMIN_EMAIL = 'noor.akhter@okta.com'
+/** The only accounts that should see usage/reporting data — not a team-wide feature. */
+export const ADMIN_EMAILS = ['noor.akhter@okta.com', 'joshua.pritchett@okta.com', 'sharon.bacani@okta.com']
 
 export const NAV_ITEMS = [
   { to: '/', label: 'Home' },
@@ -27,7 +27,10 @@ export function TopNav() {
     getMe().then(({ email }) => setCurrentUserEmail(email))
   }, [])
 
-  const navItems = currentUserEmail === ADMIN_EMAIL ? [...NAV_ITEMS, { to: '/usage', label: 'Usage' }] : NAV_ITEMS
+  const navItems =
+    currentUserEmail && ADMIN_EMAILS.includes(currentUserEmail)
+      ? [...NAV_ITEMS, { to: '/usage', label: 'Usage' }]
+      : NAV_ITEMS
 
   return (
     <header className="flex h-14 w-full flex-shrink-0 items-center gap-6 border-b border-slate-200 bg-white px-6">

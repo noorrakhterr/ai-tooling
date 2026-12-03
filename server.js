@@ -166,6 +166,30 @@ app.get('/api/me', (req, res) => {
   res.json({ email: req.headers['x-iddb-user-email'] || null })
 })
 
+/**
+ * Append-only usage tracking. Deliberately not routed through
+ * tableRoutes() — page_views should never be PATCH/DELETE-able, so there's
+ * no update/delete path exposed at all.
+ */
+app.post('/api/track', async (req, res) => {
+  const userEmail = requireUserEmail(req, res)
+  if (!userEmail) return
+  const { page } = req.body
+  if (!page) return res.status(400).json({ error: 'page required' })
+  const result = await restRequest('/page_views', {
+    method: 'POST',
+    body: JSON.stringify({ userEmail, page }),
+  })
+  if (!result.ok) return res.status(result.status).json({ error: result.json })
+  res.status(204).end()
+})
+
+app.get('/api/page_views', async (_req, res) => {
+  const result = await restRequest('/page_views?select=*')
+  if (!result.ok) return res.status(result.status).json({ error: result.json })
+  res.json(result.json)
+})
+
 const distDir = path.join(__dirname, 'dist')
 app.use(express.static(distDir))
 app.get('/*splat', (_req, res) => {

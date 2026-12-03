@@ -43,6 +43,13 @@ export interface ToolUsage {
   userEmail: string
 }
 
+export interface PageView {
+  id: string
+  userEmail: string
+  page: string
+  created_at: string
+}
+
 export interface ToolComment {
   id: string
   toolId: string

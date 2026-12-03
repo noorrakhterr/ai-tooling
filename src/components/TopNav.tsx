@@ -1,12 +1,13 @@
 import { NavLink } from 'react-router-dom'
 
-const NAV_ITEMS = [
+export const NAV_ITEMS = [
   { to: '/', label: 'Home' },
   { to: '/passport', label: 'Passport' },
   { to: '/catalog', label: 'Tool Catalog' },
   { to: '/gong-library', label: 'Gong Library' },
   { to: '/my-tools', label: 'My Tools' },
   // Workflows hidden from nav for now — route still exists at /workflows
+  { to: '/usage', label: 'Usage' },
 ]
 
 export function TopNav() {
